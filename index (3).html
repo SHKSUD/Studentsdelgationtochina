@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scope of Work — Student Delegation to China</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #f5f0e8;
+    --accent: #c0392b;
+    --gold: #b8860b;
+    --mid: #5a5a5a;
+    --rule: #d4cfc6;
+    --tag-bg: #0f0f0f;
+    --tag-text: #f5f0e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 3px solid var(--ink);
+    padding: 56px 64px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--accent);
+  }
+
+  .header-meta {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 780px;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .header-sub {
+    margin-top: 16px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    font-weight: 400;
+  }
+
+  .badges {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    font-weight: 500;
+  }
+
+  .badge.outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+
+  /* LAYOUT */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 64px 80px;
+  }
+
+  /* ENGAGEMENT MODEL */
+  .engagement {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 2px solid var(--ink);
+    margin: 56px 0 48px;
+  }
+
+  .eng-block {
+    padding: 32px 36px;
+  }
+
+  .eng-block:first-child {
+    border-right: 2px solid var(--ink);
+  }
+
+  .eng-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--mid);
+    margin-bottom: 10px;
+  }
+
+  .eng-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .eng-block:first-child .eng-title { color: var(--accent); }
+
+  .eng-desc {
+    font-size: 13.5px;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  /* STAGE HEADERS */
+  .stage {
+    margin: 52px 0 0;
+  }
+
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .stage-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--rule);
+    line-height: 1;
+  }
+
+  .stage-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .stage-pill {
+    margin-left: auto;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    font-weight: 500;
+  }
+
+  .pre .stage-pill { background: var(--ink); color: var(--paper); }
+  .post .stage-pill { background: var(--accent); color: white; }
+
+  /* ITEMS GRID */
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .item {
+    background: var(--paper);
+    padding: 28px 30px;
+    position: relative;
+  }
+
+  .item-num {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rule);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .item-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .item ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .item ul li {
+    font-size: 13px;
+    color: var(--mid);
+    padding: 4px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.55;
+  }
+
+  .item ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+  }
+
+  .item-note {
+    font-size: 11px;
+    color: var(--rule);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* OUT OF SCOPE */
+  .oos {
+    margin-top: 52px;
+    border: 2px solid var(--rule);
+    padding: 32px 36px;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .oos-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    font-weight: 500;
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  .oos-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .oos-tag {
+    font-size: 12px;
+    padding: 5px 14px;
+    border: 1.5px solid var(--rule);
+    color: var(--mid);
+    letter-spacing: 0.02em;
+  }
+
+  /* MEETING AGENDA */
+  .agenda {
+    margin-top: 72px;
+    border-top: 3px solid var(--ink);
+    padding-top: 48px;
+  }
+
+  .agenda-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .agenda h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .agenda-meta {
+    text-align: right;
+    font-size: 12px;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+
+  .agenda-items {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .agenda-item {
+    background: var(--paper);
+    padding: 24px 30px;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .agenda-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--rule);
+    line-height: 1.2;
+  }
+
+  .agenda-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .agenda-desc {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  .agenda-sub {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .agenda-sub span {
+    font-size: 11px;
+    padding: 3px 10px;
+    background: #ede8df;
+    color: var(--mid);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 2px solid var(--rule);
+    margin: 0 64px;
+    padding: 24px 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--mid);
+    font-style: italic;
+    max-width: 500px;
+  }
+
+  .footer-stamp {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rule);
+  }
+
+  /* PRINT / SHARE BAR */
+  .topbar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .topbar button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 6px 18px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+
+  .topbar button:hover { opacity: 0.85; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  header, .engagement, .stage, .oos, .agenda { animation: fadeUp 0.5s ease both; }
+  .stage { animation-delay: 0.1s; }
+  .agenda { animation-delay: 0.15s; }
+
+  @media (max-width: 720px) {
+    header, main, footer { padding-left: 24px; padding-right: 24px; }
+    .topbar { padding: 10px 24px; }
+    .engagement { grid-template-columns: 1fr; }
+    .eng-block:first-child { border-right: none; border-bottom: 2px solid var(--ink); }
+    .items-grid { grid-template-columns: 1fr; }
+    footer { margin: 0 24px; }
+  }
+
+  @media print {
+    .topbar { display: none; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>Confidential Document · Marketing Consultant</span>
+  <button onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<header>
+  <div class="header-meta">Scope of Work · Marketing Consultant Engagement</div>
+  <h1>Student Delegation<br>to <span>China</span></h1>
+  <div class="header-sub">Prototype Single Cluster &nbsp;·&nbsp; New Delhi / Madhya Pradesh</div>
+  <div class="badges">
+    <span class="badge">Prototype Phase</span>
+    <span class="badge outline">2024–25</span>
+    <span class="badge outline">IT & Manufacturing Exposure</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ENGAGEMENT MODEL -->
+  <div class="engagement">
+    <div class="eng-block">
+      <div class="eng-label">Option A</div>
+      <div class="eng-title">Restricted Scope</div>
+      <div class="eng-desc">Strategic Consultation + College Mapping + Outreach Coordination only. Applies when internal teams handle all execution.</div>
+    </div>
+    <div class="eng-block">
+      <div class="eng-label">Option B</div>
+      <div class="eng-title">Full Scope</div>
+      <div class="eng-desc">All deliverables below apply. Consultant leads end-to-end outreach including digital campaign, lead management, and on-ground activation.</div>
+    </div>
+  </div>
+
+  <!-- PRE-OUTREACH -->
+  <div class="stage pre">
+    <div class="stage-header">
+      <div class="stage-num">01</div>
+      <div class="stage-title">Pre-Outreach</div>
+      <div class="stage-pill">Build Phase</div>
+    </div>
+    <div class="items-grid">
+
+      <div class="item">
+        <div class="item-num">Point 01</div>
+        <div class="item-title">Strategic Consultation</div>
+        <ul>
+          <li>Finalise cluster geography — Delhi or MP</li>
+          <li>Define program positioning for student audience</li>
+          <li>Set registration targets and campaign timeline</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-num">Point 02</div>
+        <div class="item-title">College Mapping & Prioritisation</div>
+        <ul>
+          <li>Build tiered college list — High / Medium / Low</li>
+          <li>Segment by course — B.Tech, Diploma, MBA Ops, BCA</li>
+          <li>Source department-wise contacts — placement cells, student councils, faculty coordinators</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-num">Point 03</div>
+        <div class="item-title">Outreach Material Creation</div>
+        <ul>
+          <li>Program brochure — print + digital</li>
+          <li>Social media creatives — Instagram, LinkedIn, WhatsApp</li>
+          <li>Cold outreach copy — email and WhatsApp templates</li>
+          <li>Student FAQ document</li>
+          <li>Registration page copy and brief</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- POST-OUTREACH -->
+  <div class="stage post" style="margin-top:40px;">
+    <div class="stage-header">
+      <div class="stage-num">02</div>
+      <div class="stage-title">Post-Outreach</div>
+      <div class="stage-pill">Execution Phase</div>
+    </div>
+    <div class="items-grid">
+
+      <div class="item">
+        <div class="item-num">Point 04</div>
+        <div class="item-title">College Outreach & Coordination</div>
+        <ul>
+          <li>First contact with placement cells, student councils, faculty coordinators</li>
+          <li>Follow-up and confirmation management</li>
+          <li>Secure on-campus approvals for promotions</li>
+          <li>Maintain live tracker — Approached / Responded / Confirmed</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-num">Point 05</div>
+        <div class="item-title">Digital Outreach Campaign</div>
+        <ul>
+          <li>Meta paid ads — Instagram + Facebook</li>
+          <li>LinkedIn direct outreach to final-year students</li>
+          <li>WhatsApp broadcast management</li>
+          <li>Organic social posting</li>
+        </ul>
+        <div class="item-note">* Indicative channels for SoW reference — detailed strategy not included</div>
+      </div>
+
+      <div class="item">
+        <div class="item-num">Point 06</div>
+        <div class="item-title">Registration & Lead Management</div>
+        <ul>
+          <li>Sign-up form or landing page setup</li>
+          <li>Live lead tracker — name, college, course, year, contact</li>
+          <li>Confirmation and reminder message sequences</li>
+          <li>Re-engagement of cold leads</li>
+          <li>Final registrant list handoff to client</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-num">Point 07</div>
+        <div class="item-title">On-Ground Activation</div>
+        <ul>
+          <li>Poster and flyer deployment at shortlisted campuses</li>
+          <li>Student ambassador identification and coordination</li>
+          <li>Stall or desk setup where campus permission is granted</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- OUT OF SCOPE -->
+  <div class="oos">
+    <div class="oos-label">Out of Scope</div>
+    <div class="oos-items">
+      <span class="oos-tag">Demo Session delivery</span>
+      <span class="oos-tag">Visa & travel logistics</span>
+      <span class="oos-tag">Program curriculum</span>
+      <span class="oos-tag">Post-Demo enrollment closing</span>
+      <span class="oos-tag">Financial transactions</span>
+    </div>
+  </div>
+
+  <!-- MEETING AGENDA -->
+  <div class="agenda">
+    <div class="agenda-header">
+      <div>
+        <div class="header-meta" style="margin-bottom:8px;">Meeting Agenda</div>
+        <h2>Prototype Cluster<br>Discussion</h2>
+      </div>
+      <div class="agenda-meta">
+        Duration: 45–60 mins<br>
+        Student Delegation to China<br>
+        Prototype Phase · Delhi / MP
+      </div>
+    </div>
+
+    <div class="agenda-items">
+
+      <div class="agenda-item">
+        <div class="agenda-n">01</div>
+        <div>
+          <div class="agenda-title">Cluster Finalisation</div>
+          <div class="agenda-desc">Confirm target geography (Delhi or MP), define the ideal student profile, and agree on college types to prioritise for this prototype.</div>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-n">02</div>
+        <div>
+          <div class="agenda-title">Scope Alignment</div>
+          <div class="agenda-desc">Determine whether internal resources are available for execution or full-scope consultant engagement is required. Lock in exact deliverables, responsibilities, and boundaries on both sides.</div>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-n">03</div>
+        <div>
+          <div class="agenda-title">Outreach Readiness</div>
+          <div class="agenda-desc">Take stock of existing program materials, college contacts, or internal relationships that can be leveraged to accelerate the campaign.</div>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-n">04</div>
+        <div>
+          <div class="agenda-title">Timeline & Targets</div>
+          <div class="agenda-desc">Align on Demo Session date, registration target, and campaign kickoff deadline. Agree on key milestones and check-in cadence.</div>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-n">05</div>
+        <div>
+          <div class="agenda-title">Engagement & Commercials</div>
+          <div class="agenda-desc">Confirm engagement model and agree on commercial terms.</div>
+          <div class="agenda-sub">
+            <span>Restricted or Full Scope</span>
+            <span>Fee Structure — Retainer / Milestone / Hybrid</span>
+            <span>Payment Schedule & Payout Terms</span>
+            <span>Scope Expansion Clause</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-note">Prototype phase only. Multi-cluster expansion will be scoped separately based on prototype outcomes.</div>
+  <div class="footer-stamp">Marketing Consultant · Confidential</div>
+</footer>
+
+</body>
+</html>
